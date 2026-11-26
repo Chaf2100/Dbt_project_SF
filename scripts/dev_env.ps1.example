@@ -1,0 +1,7 @@
+# Copy to scripts\dev_env.ps1 (git-ignored) and fill in your values.
+# Load in every new terminal with:   . .\scripts\dev_env.ps1
+$env:SNOWFLAKE_ACCOUNT          = "ORGNAME-ACCOUNTNAME"          # from Phase 2.1
+$env:SNOWFLAKE_USER             = "DBT_DEV_USER"
+$env:SNOWFLAKE_PRIVATE_KEY_PATH = "$HOME\.snowflake_keys\dbt_dev_key.p8"
+$env:DBT_DEV_SCHEMA             = "DEV_YOURNAME"                 # your personal sandbox prefix
+Write-Host "Snowflake DEV settings loaded for $env:SNOWFLAKE_USER" -ForegroundColor Green

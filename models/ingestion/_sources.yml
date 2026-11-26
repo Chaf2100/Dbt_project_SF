@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Ingestion layer. Raw CSV deliveries loaded by ingestion/load_raw.py. All columns VARCHAR, unchanged."
+    database: RAW_DB
+    schema: LANDING
+    loaded_at_field: _LOADED_AT
+    freshness:
+      warn_after: {count: 7, period: day}
+
+    tables:
+      - name: bookings
+        identifier: BOOKINGS
+        description: "One row per reservation (raw_bookings.csv)."
+        columns:
+          - name: RESERVATION_ID
+            description: "Reservation key from the booking system."
+            data_tests:
+              - not_null
+
+      - name: cars
+        identifier: CARS
+        description: "One row per car (raw_cars.csv)."
+        columns:
+          - name: LICENSE_PLATE
+            data_tests:
+              - not_null
+
+      - name: customers
+        identifier: CUSTOMERS
+        description: "One row per customer with subscription (raw_Customers.csv)."
+        columns:
+          - name: CUSTOMER_ID
+            data_tests:
+              - not_null

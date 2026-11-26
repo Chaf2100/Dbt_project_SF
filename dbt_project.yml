@@ -1,0 +1,46 @@
+# dbt_project.yml - project-wide configuration for Dbt_project_SF
+name: 'dbt_project_sf'
+version: '1.0.0'
+config-version: 2
+profile: 'dbt_project_sf'          # must match the top key in profiles.yml
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+analysis-paths: ["analyses"]
+clean-targets: ["target", "dbt_packages"]
+
+# Business parameters: change here, not in the SQL
+vars:
+  km_medium_trip: 25     # km: trips above this are 'medium'
+  km_long_trip: 100      # km: trips above this are 'long'
+
+# Layer configuration: folder = layer = schema = materialization
+models:
+  dbt_project_sf:
+    +persist_docs:          # descriptions become comments in Snowflake
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: view
+      +tags: ["staging"]
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+      +tags: ["intermediate"]
+    datamart:
+      +schema: datamart
+      +materialized: table
+      +tags: ["datamart"]
+
+# Failing test rows are saved to a *_DBT_TEST__AUDIT schema for investigation
+data_tests:
+  dbt_project_sf:
+    +store_failures: true
+
+# Traceability: one audit row per dbt run (macro in macros/framework)
+on-run-end:
+  - "{{ log_run_results(results) }}"
